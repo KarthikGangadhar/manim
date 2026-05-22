@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import numpy as np
 
 import moderngl_window as mglw
@@ -196,7 +197,12 @@ class Window(PygletWindow):
     @note_undrawn_event
     def on_key_press(self, symbol: int, modifiers: int) -> None:
         self.pressed_keys.add(symbol)  # Modifiers?
-        super().on_key_press(symbol, modifiers)
+        try:
+            super().on_key_press(symbol, modifiers)
+        except AttributeError:
+            # Workaround for pyglet 2.x macOS bug:
+            # CocoaAlternateEventLoop has no attribute 'platform_event_loop'
+            os._exit(0)
         if not self.scene:
             return
         self.scene.on_key_press(symbol, modifiers)

@@ -78,6 +78,9 @@ pip install -e .
 
 # Install additional missing packages
 pip install trimesh pywavefront
+
+# Pin window/graphics packages to known-compatible versions
+pip install "pyglet==2.0.10" "moderngl-window==2.4.6"
 ```
 
 ---
@@ -142,7 +145,12 @@ These packages were missing from `requirements.txt` / `setup.cfg` but are requir
 
 ```sh
 pip install trimesh pywavefront
+pip install "pyglet==2.0.10" "moderngl-window==2.4.6"
 ```
+
+> **Why pin pyglet and moderngl-window?**
+> - `moderngl-window==3.x` requires `pyglet>=2.0` but `pyglet>=2.1` causes an `AttributeError` on macOS when closing the window (`'CocoaAlternateEventLoop' has no attribute 'platform_event_loop'`).
+> - `pyglet==2.0.10` + `moderngl-window==2.4.6` is the last stable combination that works cleanly on macOS.
 
 ---
 
